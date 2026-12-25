@@ -1,5 +1,7 @@
 ---
+import '@fontsource-variable/inter/wght.css';
 import '../styles/site.css';
+import Icon from '../components/Icon.astro';
 interface Props {
   title: string;
   description: string;
@@ -13,6 +15,7 @@ const ru = lang === 'ru';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101010" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
@@ -22,17 +25,17 @@ const ru = lang === 'ru';
   <body>
     <a class="skip" href="#main">{ru ? 'К содержанию' : 'Skip to content'}</a>
     <header>
-      <a class="brand" href="/"><img src="/mark.svg" alt="" width="26" height="26" />mishankov.dev</a>
+      <a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30" />mishankov.dev</a>
       <nav aria-label={ru ? 'Навигация' : 'Navigation'}>
         <a href="/#projects">{ru ? 'Проекты' : 'Projects'}</a>
-        <a href={ru ? '/' : '/ru/'} lang={ru ? 'en' : 'ru'}>{ru ? 'English' : 'По-русски'}</a>
+        <a href={ru ? '/' : '/ru/'} lang={ru ? 'en' : 'ru'}><Icon name="globe" />{ru ? 'English' : 'По-русски'}</a>
       </nav>
     </header>
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <footer>
-      <a href="https://github.com/mishankov">GitHub</a>
-      <a href="https://t.me/mishankov">Telegram</a>
-      <a href="/rss.xml" hreflang="en">RSS</a>
+      <a href="https://github.com/mishankov">GitHub<Icon name="arrow" /></a>
+      <a href="https://t.me/mishankov">Telegram<Icon name="arrow" /></a>
+      <a href="/rss.xml" hreflang="en">RSS<Icon name="arrow" /></a>
     </footer>
   </body>
 </html>

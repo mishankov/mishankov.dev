@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import Site from '../layouts/Site.astro';
 import { projects } from '../data/projects';
 import { notes } from '../data/notes';
@@ -12,9 +13,11 @@ import { talks } from '../data/talks';
   </div>
   <section id="projects">
     <h2>Selected projects</h2>
-    {projects.map(({ repo, name, description }) => (
+    {projects.map(({ repo, name, icon, description }) => (
       <a class="row" href={'https://github.com/mishankov/' + repo}>
-        <strong>{name}</strong><span>{description}</span><span aria-hidden="true">↗</span>
+        <strong><Icon name={icon} />{name}</strong>
+        <span>{description}</span>
+        <Icon name="arrow" />
       </a>
     ))}
   </section>
