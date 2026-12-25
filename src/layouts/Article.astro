@@ -1,0 +1,11 @@
+---
+import Site from './Site.astro';
+const { title, description, date } = Astro.props.frontmatter;
+---
+<Site title={title + ' · Denis Mishankov'} description={description}>
+  <article>
+    <time datetime={date}>{date}</time>
+    <h1>{title}</h1>
+    <slot />
+  </article>
+</Site>

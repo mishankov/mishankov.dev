@@ -1,0 +1,29 @@
+---
+import Site from '../layouts/Site.astro';
+import { projects } from '../data/projects';
+import { notes } from '../data/notes';
+import { talks } from '../data/talks';
+---
+<Site title="Denis Mishankov · Software architect" description="Software projects and notes on case management, developer tools and AI by Denis Mishankov.">
+  <div class="intro">
+    <p class="label">Software architect</p>
+    <h1>Denis Mishankov</h1>
+    <p>I build developer tools and explore how software can help people handle complex cases, from the first report to the final decision.</p>
+  </div>
+  <section id="projects">
+    <h2>Selected projects</h2>
+    {projects.map(({ repo, name, description }) => (
+      <a class="row" href={'https://github.com/mishankov/' + repo}>
+        <strong>{name}</strong><span>{description}</span><span aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </section>
+  {notes.length > 0 && <section>
+    <h2>Writing</h2>
+    {notes.map(note => <a class="row" href={note.url}><time datetime={note.date}>{note.date}</time><strong>{note.title}</strong></a>)}
+  </section>}
+  {talks.length > 0 && <section>
+    <h2>Talks</h2>
+    {talks.map(talk => <a class="row" href={talk.url}><strong>{talk.title}</strong><span>{talk.event}</span></a>)}
+  </section>}
+</Site>
